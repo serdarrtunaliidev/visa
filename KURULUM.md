@@ -1,0 +1,133 @@
+# AI Destekli Verimli Çalışma Sistemi: Adım Adım Kurulum
+
+> Amaç: Unutkanlığı ve bağlam kaybını bitirmek. Hafıza kafada değil dosyalarda tutulur.
+> Copilot (Opus 5.5, agent modu) bu dosyaları okur ve günceller.
+
+---
+
+## Klasör yapısı (sonuçta böyle görünecek)
+
+```
+<proje-kökü>/
+├── .github/
+│   ├── copilot-instructions.md      ← her sohbete otomatik eklenen kurallar
+│   └── prompts/
+│       ├── gunbasi.prompt.md        ← /gunbasi
+│       ├── checkpoint.prompt.md     ← /checkpoint
+│       ├── gunsonu.prompt.md        ← /gunsonu
+│       ├── haftalik.prompt.md       ← /haftalik
+│       └── yeni-gorev.prompt.md     ← /yeni-gorev
+└── worklog/
+    ├── contact-history.md
+    ├── trendfinans.md
+    ├── visa.md
+    └── gunluk/
+        └── _sablon.md
+```
+
+---
+
+## ADIM 1: Dosyaları projeye kopyala (5 dk)
+
+1. `.github/` klasörünü projenin köküne kopyala. Zaten `.github` klasörü varsa sadece içindekileri ekle.
+2. `worklog/` klasörünü de projenin köküne kopyala.
+3. Projede zaten bir `.github/copilot-instructions.md` varsa **üzerine yazma**. Bu dosyadaki maddeleri mevcut dosyanın sonuna ekle.
+
+## ADIM 2: Kişisel dosyaları git'ten gizle (2 dk) ⚠️ ÖNEMLİ
+
+Bu dosyalar sana özel. Takım reposuna commit edilmemeli. `.gitignore`'a dokunmadan, sadece kendi bilgisayarında geçerli olacak şekilde gizle:
+
+```bash
+# proje kökünde çalıştır
+echo "worklog/" >> .git/info/exclude
+echo ".github/prompts/" >> .git/info/exclude
+```
+
+Takım `copilot-instructions.md` kullanmıyorsa ve sen de onu paylaşmak istemiyorsan:
+
+```bash
+echo ".github/copilot-instructions.md" >> .git/info/exclude
+```
+
+Kontrol et: `git status` çalıştır. Bu dosyalar listede **görünmemeli**.
+
+> 🔒 **Kural:** worklog dosyalarına müşteri verisi, kart/hesap bilgisi, şifre veya token **asla** yazılmaz.
+> Sadece iş durumu, kararlar ve yapılacaklar yazılır.
+
+## ADIM 3: VS Code ayarını kontrol et (2 dk)
+
+1. VS Code ayarlarını aç (`Ctrl + ,`).
+2. `instruction file` ara. Copilot'un `.github/copilot-instructions.md` dosyasını kullanma ayarının **açık** olduğundan emin ol.
+3. `prompt files` ara. Prompt dosyaları ayarı varsa **açık** olsun.
+4. Copilot Chat'i aç, modu **Agent** yap, modeli **Opus 5.5** seç.
+5. Test et: Sohbet kutusuna `/` yaz. Listede `gunbasi`, `checkpoint`, `gunsonu`, `haftalik`, `yeni-gorev` görünmeli.
+
+> Görünmüyorsa VS Code'u yeniden başlat. Hâlâ görünmüyorsa Copilot eklentisini güncelle.
+
+## ADIM 4: Bağlam dosyalarını doldur (15 dk, bir kerelik)
+
+Üç dosyayı boş bırakma. Agent'a doldurt:
+
+1. Yeni bir sohbet aç ve şunu yaz:
+   ```
+   worklog/contact-history.md dosyasını aç. Şablondaki her bölüm için bana tek tek soru sor,
+   cevaplarıma göre dosyayı doldur. Kısa ve madde madde yaz.
+   ```
+2. Sorulara cevap ver.
+3. Aynısını `trendfinans.md` ve `visa.md` için ayrı sohbetlerde yap.
+
+✅ Bu adım bitince her iş akışının "nerede kaldım" bilgisi dosyada duruyor demektir.
+
+## ADIM 5: İlk hafta: sadece iki alışkanlık
+
+İlk hafta **sadece bunları** yap. Fazlası sistemi yük haline getirir.
+
+| Ne zaman | Ne yap | Süre |
+|---|---|---|
+| Sabah bilgisayarı açınca | Copilot Chat → `/gunbasi` → planı oku, gerekirse düzelt | 10 dk |
+| Mesai bitmeden | `/gunsonu` → oluşan özeti göz at | 10 dk |
+
+Kural: Gün sonunu **atlamak yok**. Ertesi sabahın verimi, bir önceki günün kapanışına bağlı.
+
+## ADIM 6: İkinci hafta: odak blokları ekle
+
+| Ne zaman | Ne yap | Süre |
+|---|---|---|
+| Sabah | `/gunbasi` | 10 dk |
+| Odak bloğu | **Tek** iş akışı, tek görev. Bildirimler kapalı, telefon uzakta | 90 dk |
+| Blok sonu | `/checkpoint` → kısa mola | 5 dk |
+| Yeni bir göreve başlarken | `/yeni-gorev` → plan onayı → uygulama | 5 dk |
+| Mesai sonu | `/gunsonu` | 10 dk |
+| Cuma son saat | `/haftalik` | 15 dk |
+
+**Blok kuralı:** Bir blokta iş akışı değiştirmek yok. Acil iş girerse önce `/checkpoint`, sonra geç.
+
+## ADIM 7: Agent'la çalışma kuralları (masaya yapıştır)
+
+1. **Tek sohbet = tek görev.** Görev bitince yeni sohbet aç.
+2. **Önce plan, sonra kod.** Plan onaylanmadan kod yazdırma.
+3. **İki deneme kuralı.** İki denemede düzelmediyse dur. Kendin oku ya da görevi böl.
+4. **Beklerken telefona bakma.** Agent çalışırken önceki çıktıyı review et ya da sıradaki görevi yaz.
+5. **Her diff'i oku.** Agent'ın "test etmediklerim" maddesine özellikle bak.
+6. **Kararı yaz.** Önemli bir karar verdiysen `/checkpoint` ile worklog'a geçir.
+
+## ADIM 8: İki hafta sonra değerlendir
+
+`/haftalik` çıktılarına bak ve kendine sor:
+- Hangi komutu gerçekten kullandım, hangisini atladım?
+- En çok nerede vakit kaybettim?
+- Kullanmadığın şeyi sil, işe yarayanı koru.
+
+Sistem sana uymalı, sen sisteme değil.
+
+---
+
+## Hızlı başvuru kartı
+
+```
+/gunbasi     → güne başla, 3 öncelik + blok planı
+/yeni-gorev  → bir göreve başlamadan önce plan çıkar
+/checkpoint  → bloğu kapat, worklog'u güncelle
+/gunsonu     → günü kapat, yarının ilk adımını yaz
+/haftalik    → cuma özeti ve iyileştirme
+```
