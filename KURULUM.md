@@ -1,3 +1,22 @@
+
+## Visa Entegrasyonu ve Veri Akışı (Kritik Kurallar)
+
+### 1. Veri Zenginleştirme (Mobil -> Controller -> DB -> Visa)
+- Mobil ekipten gelen istekteki veriler eksiktir; **Controller'a gelen payload'ı doğrudan Visa'ya iletme.**
+- Zorunlu akış sırası:
+  1. Controller üzerinden mobil ekibin gönderdiği mevcut verileri al.
+  2. Eksik olan alanları DB'den (mevcut Repository / Service katmanını kullanarak) çek.
+  3. Mobil veri + DB'den çekilen ekstra verileri birleştirerek (mapping) Visa request modelini oluştur.
+  4. Visa isteğini yalnızca bu birleştirilmiş ve tamamlanmış data ile gönder.
+
+### 2. Visa Hata Yönetimi (Geçici Mock / Fallback Davranışı)
+- Şu anki faz için Visa'dan dönen hatalar (HTTP error, timeout veya error response body) **kesinlikle yakalanmalı (handle edilmeli) ve dışarıya hata fırlatılmamalıdır.**
+- Visa'dan hata dönse bile akış kesilmemeli; **sanki Visa'dan başarılı (success) response dönmüş gibi** davranılmalıdır.
+- Banka güvenlik kurallarına uyarak dönen hatayı logla (hassas veri/kart/TCKN loglamadan) ve fallback/success bloğunun başına mutlaka `// TODO: Geçici kural - Visa hata senaryosu şimdilik success gibi dönülüyor.` yorumunu ekle.
+
+
+---
+
 Yukarıda referans verdiğim mevcut .md dosyalarını (mimari, güvenlik ve kod standartları) ve yeni eklediğim business .html dosyasını incele.
 
 Bu bilgilerin tamamını birleştirerek GitHub Copilot Agent modunda çalışacak tek bir `.github/prompts/ocean-business.prompt.md` dosyası yaz.
