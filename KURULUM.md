@@ -1,3 +1,20 @@
+Yukarıda referans verdiğim mevcut .md dosyalarını (mimari, güvenlik ve kod standartları) ve yeni eklediğim business .html dosyasını incele.
+
+Bu bilgilerin tamamını birleştirerek GitHub Copilot Agent modunda çalışacak tek bir `.github/prompts/ocean-business.prompt.md` dosyası yaz.
+
+Kurallar:
+1. Çıktının en üstüne `mode: agent` bilgisini içeren geçerli YAML frontmatter ekle.
+2. Mevcut .md dosyalarındaki hiçbir teknik kısıtı (legacy .NET sürümü, banka güvenlik/loglama kuralları, yasaklı kütüphaneler) silme veya yumuşatma.
+3. Yeni HTML dosyasındaki iş kurallarını gereksiz giriş/çıkış cümlelerinden arındırıp net, test edilebilir maddelere dönüştür.
+4. Mevcut kod standartlarıyla yeni iş kuralları arasında çelişki varsa bunları dosyanın sonunda "Dikkat Edilmesi Gereken Çelişkiler" başlığı altında listele.
+5. Ajana kesinlikle şu çalışma protokolünü yaz: "Mevcut çalışan kodu ve public imzaları bozma. Her geliştirmeden önce etkilenecek dosyaları ve uygulama planını çıkar, kullanıcı onayı olmadan kod değiştirme."
+
+
+
+
+-----
+
+
 # AI Destekli Verimli Çalışma Sistemi: Adım Adım Kurulum
 
 > Amaç: Unutkanlığı ve bağlam kaybını bitirmek. Hafıza kafada değil dosyalarda tutulur.
