@@ -1,4 +1,32 @@
+## Kural Öncelik Hiyerarşisi (Kesin Uygulama)
+Herhangi bir karar verirken veya kod önerirken aşağıdaki sırayı takip et. Üst sıradaki kural, alt sıradakini her zaman ezer:
 
+1. **Banka Güvenliği ve Veri Gizliliği (Tartışmasız):** Müşteri verisi, kart/TCKN, şifre veya token loglanamaz. SQL injection/hardcoded secret yasaktır.
+2. **`business.html` İş Kuralları (En Baskın İş Kaynağı):** Bu dosyada tanımlanan tüm iş mantığı, istisnalar, veri akışları (Mobil -> Controller -> DB zenginleştirme -> Visa) ve geçici hata yönetimi (Visa hatalarını şimdilik success gibi handle etme) diğer tüm eski `.md` dokümanlarından ve standart en iyi pratiklerden **üstündür**.
+3. **Eski Teknik `.md` Kuralları ve Kod Standartları:** Framework sürümü, katman yapısı, constructor injection ve mevcut public imzaları koruma kuralları yalnızca `business.html` ile çelişmediği sürece geçerlidir.
+
+### Çelişki Durumunda Davranış
+- Eğer eski bir `.md` dokümanı veya genel Spring Boot / Java best practice'i, `business.html` içindeki bir kural ile çelişiyorsa **`business.html` kuralını uygula**.
+- Çelişkiyi kullanıcıya gizleme; planında *"Eski kural X diyordu ancak business.html öncelikli olduğu için Y uygulanacak"* şeklinde kısaca not düş.
+---
+
+
+
+
+---
+name: ocean-business
+description: Ocean ve Java/Visa entegrasyon kurallarına göre önce plan çıkarıp onay isteyen geliştirici ajan.
+tools: ['codebase', 'editFiles', 'search', 'terminalLastCommand']
+---
+
+(Buraya mevcut ocean-business kuralların, mimari sınırların ve Visa/DB zenginleştirme akışın aynen kalacak...)
+
+
+
+
+
+
+-----
 ## Visa Entegrasyonu ve Veri Akışı (Kritik Kurallar)
 
 ### 1. Veri Zenginleştirme (Mobil -> Controller -> DB -> Visa)
