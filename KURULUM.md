@@ -1,3 +1,9 @@
+## Zorunlu Referans Dosyası
+- Her geliştirmeye ve planlamaya başlamadan önce mutlaka `business.html` dosyasını oku ve maddelerini tek tek kontrol et. Bu dosyadaki hiçbir istisnai kuralı "genel standartlara uymuyor" diye atlama.
+
+
+
+
 ## Kural Öncelik Hiyerarşisi (Kesin Uygulama)
 Herhangi bir karar verirken veya kod önerirken aşağıdaki sırayı takip et. Üst sıradaki kural, alt sıradakini her zaman ezer:
 
