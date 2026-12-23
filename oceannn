@@ -10,3 +10,26 @@ Sadece `.cs` uzantılı kaynak kod dosyalarına bakarak bana şunları listele:
 2. Hangi HTTP kütüphanesi (HttpClient, RestSharp vb.) ve JSON serializer kullanılıyor?
 3. Config anahtarları kod içinde hangi sınıf/key isimleriyle okunuyor? (Değerlerini değil, sadece okuma yöntemini söyle.)
 4. Dependency Injection (DI) veya Service Registration hangi dosyada yapılıyor?
+
+
+-----
+
+
+
+Bu bir .NET projesi ve kurum içi Ocean altyapısını kullanıyor.
+Sadece eklediğim dosyaları kullan, başka dosya arama veya açma.
+appsettings*.json, *.config, .env, secrets, log ve test verisi
+dosyalarını okuma. Bir config değeri gerekirse sadece key adını
+bana sor, değerini isteme.
+
+İhtiyaç:
+- Token servisinden access token alan bir servis yazılacak.
+- İstek header'ı: Authorization: Basic base64(clientId:clientSecret)
+- Alınan token, yalnızca [SERVİS ADLARI] çağrılarında
+  Authorization: Bearer {token} olarak gönderilecek.
+
+Henüz kod yazma. Önce şunları açıkla:
+1. Projede dış servis çağrıları hangi yapıyla yapılıyor?
+2. Token servisi hangi katmana, hangi dosyalara eklenmeli?
+3. Hangi dosyalar değişecek?
+4. Bilmediğin veya varsaydığın noktalar neler?
