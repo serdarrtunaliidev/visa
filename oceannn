@@ -1,0 +1,12 @@
+#workspace Bu .NET projesinde (Ocean) dış bir servise HTTP isteği atan mevcut bir servis/client sınıfı var mı?
+
+GÜVENLİK VE KAPSAM KISITLARI:
+- `Web.config`, `App.config`, `appsettings*.json`, `*.env`, `*.pfx`, `*.cer`, `*.key` gibi config ve sertifika dosyalarını KESİNLİKLE okuma ve içeriğini gösterme.
+- İçinde kart numarası, PAN, CVV, TCKN, şifre, connection string, secret veya token geçebilecek dosyaları, test verilerini (`*.json`, `*.xml`, `*.csv`, `*.sql`) tarama.
+- `bin/`, `obj/`, `packages/`, `node_modules/`, `.git/`, `logs/` klasörlerini yoksay.
+
+Sadece `.cs` uzantılı kaynak kod dosyalarına bakarak bana şunları listele:
+1. Dış servis çağrıları hangi katmanda/klasörde toplanmış?
+2. Hangi HTTP kütüphanesi (HttpClient, RestSharp vb.) ve JSON serializer kullanılıyor?
+3. Config anahtarları kod içinde hangi sınıf/key isimleriyle okunuyor? (Değerlerini değil, sadece okuma yöntemini söyle.)
+4. Dependency Injection (DI) veya Service Registration hangi dosyada yapılıyor?
