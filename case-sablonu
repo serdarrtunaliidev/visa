@@ -20,3 +20,10 @@ Herhangi bir planlama, kod değişikliği veya test üretimine başlamadan önce
 ### Kullanım Kuralı
 - Planını sunarken `docs/status-rules.md` içindeki ilgili statü kuralını ve `docs/analyst-cases.md` içindeki senaryoların hangilerinin karşılandığını maddeler halinde doğrula.
 - Bu iki dosyada tanımlı olmayan bir statü veya senaryo varsa varsayım yapma; kod yazmadan önce kullanıcıya sor.
+
+
+
+### Çapraz Kontrol ve Çelişki Kuralı
+- Kod yazmadan önce bu üç dosyayı birbirleriyle ve mevcut kodla karşılaştır.
+- Eğer `docs/business.html`, `docs/status-rules.md` ve `docs/analyst-cases.md` arasında herhangi bir çelişki, eksik tanım veya belirsizlik görürsen **varsayım yapıp kod değiştirme.**
+- Tüm çelişkileri kısa bir tablo halinde listele, hangisinin öncelikli olacağını veya nasıl davranılması gerektiğini bana sor ve **yanıtımı almadan ilgili kısmı kodlama.**
