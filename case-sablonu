@@ -27,3 +27,17 @@ Herhangi bir planlama, kod değişikliği veya test üretimine başlamadan önce
 - Kod yazmadan önce bu üç dosyayı birbirleriyle ve mevcut kodla karşılaştır.
 - Eğer `docs/business.html`, `docs/status-rules.md` ve `docs/analyst-cases.md` arasında herhangi bir çelişki, eksik tanım veya belirsizlik görürsen **varsayım yapıp kod değiştirme.**
 - Tüm çelişkileri kısa bir tablo halinde listele, hangisinin öncelikli olacağını veya nasıl davranılması gerektiğini bana sor ve **yanıtımı almadan ilgili kısmı kodlama.**
+
+
+
+
+---
+
+
+
+docs/business.html, docs/status-rules.md ve docs/analyst-cases.md dosyalarının üçünü birlikte oku ve mevcut kodla karşılaştır.
+
+Şimdi hiçbir dosyayı değiştirme. Bana:
+1. Üç dosya arasında birbiriyle çelişen, eksik kalan veya belirsiz senaryolar varsa tablo halinde çıkar ve hangisini esas alacağımı bana sor.
+2. Çelişki olmayan kısımlar için hangi sınıf ve metodda ne değiştireceğinin kısa planını sun.
+Yanıtımı ve onayımı almadan kod yazma."
