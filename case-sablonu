@@ -9,3 +9,14 @@
 ## Case 2: [Hata / İstisna Senaryosu]
 - **Ön Koşul / Statü:** [Örn: Visa timeout veya 500 hata döndürür]
 - **Beklenen Sonuç:** [Örn: Exception fırlatılmaz, hassas veri loglanmadan hata loglanır ve geçici olarak success dönülür.]
+
+
+
+## Zorunlu Referans Dosyaları (Her Zaman Oku)
+Herhangi bir planlama, kod değişikliği veya test üretimine başlamadan önce aşağıdaki iki dosyayı mutlaka oku:
+1. **`docs/status-rules.md`**: Statü geçişleri, izin verilen/yasaklı aksiyonlar ve hata kodları için tek doğruluk kaynağıdır.
+2. **`docs/analyst-cases.md`**: Kabul kriterleri ve uç durum (edge case) senaryolarıdır.
+
+### Kullanım Kuralı
+- Planını sunarken `docs/status-rules.md` içindeki ilgili statü kuralını ve `docs/analyst-cases.md` içindeki senaryoların hangilerinin karşılandığını maddeler halinde doğrula.
+- Bu iki dosyada tanımlı olmayan bir statü veya senaryo varsa varsayım yapma; kod yazmadan önce kullanıcıya sor.
