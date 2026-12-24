@@ -1,0 +1,11 @@
+# Analist Senaryoları (Test & Kabul Kriterleri)
+
+## Case 1: [Kısa Senaryo Başlığı]
+- **Ön Koşul / Statü:** [Örn: Kayıt AKTIF statüsünde, mobil istekte kart ID var ama müşteri adresi yok]
+- **Girdi (Mobil Data):** [Örn: `{ "cardRef": "123", "action": "UPDATE" }`]
+- **Beklenen Akış:** [Örn: DB'den eksik adres alanı çekilir, birleştirilip Visa'ya gönderilir.]
+- **Beklenen Sonuç:** [Örn: 200 OK - Başarılı response döner.]
+
+## Case 2: [Hata / İstisna Senaryosu]
+- **Ön Koşul / Statü:** [Örn: Visa timeout veya 500 hata döndürür]
+- **Beklenen Sonuç:** [Örn: Exception fırlatılmaz, hassas veri loglanmadan hata loglanır ve geçici olarak success dönülür.]
