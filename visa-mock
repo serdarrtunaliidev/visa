@@ -1,0 +1,165 @@
+# Visa mock: Copilot promptları
+
+Amaç: Visa servisi hata verirken iş akışını ve testleri mock ile sürdürmek, sonra tek ayarla gerçek servise dönmek.
+
+**Kullanım**
+
+- Copilot Chat'te **Agent** modunu seç, promptları sırayla ve aynı sohbette ver.
+- Her prompttan sonra diff'i kontrol edip commit at, sonra bir sonrakine geç.
+- `< >` içindeki yerleri göndermeden önce doldur.
+- Private key, parola veya gerçek kart verisi yapıştırma.
+
+## Adım 0: Hazırlık (sen)
+
+1. Kullandığın API'nin Visa dokümanından bir başarılı, bir hatalı yanıt örneği al.
+2. Yerel ve canlı profil adlarını öğren (`local`, `dev`, `prod` gibi). Aşağıda `local` ve `prod` varsayıldı.
+
+## Adım 1: İnceleme
+
+```text
+Visa servisi geçici olarak hata veriyor. Gerçek kodu bozmadan, yml ayarıyla açılan
+bir mock istemci ekleyeceğiz. Henüz kod yazma. Şunları raporla:
+
+- Visa'yı çağıran sınıf ve metotlar, istek/yanıt DTO'ları
+- Bu metotları kullanan iş servisleri
+- Yanıtın hangi alanlarına göre karar verildiği
+- Hataların nasıl işlendiği ve hangi exception'ların fırlatıldığı
+- Mevcut yml dosyaları, profiller ve varsa "visa:" bloğu
+
+Mock'un gireceği en uygun noktayı ve değişecek dosyaları öner, sonra dur.
+```
+
+**Kontrol:** Visa'yı çağıran tüm yerler listede mi, profil adları doğru mu?
+
+## Adım 2: yml ayarları
+
+```text
+Önerini onaylıyorum. Önce sadece ayarları ekle:
+
+- application.yml:       visa.mock.enabled=false, visa.mock.scenario=SUCCESS
+- application-local.yml: visa.mock.enabled=true,  visa.mock.scenario=SUCCESS
+- application-prod.yml:  visa.mock.enabled=false
+
+Kurallar:
+- .properties dosyası oluşturma, projedeki mevcut yml dosyalarını kullan.
+- "visa:" bloğu varsa mock kısmını onun altına ekle, ikinci bir blok açma.
+- visa.mock.* için @ConfigurationProperties sınıfı yaz. scenario enum olsun:
+  SUCCESS, DECLINED, SERVER_ERROR, TIMEOUT.
+- prod profili aktifken visa.mock.enabled=true ise uygulama açılışta anlaşılır bir
+  hatayla dursun. Ortam değişkeniyle açılmış olsa da bu kontrol çalışsın.
+
+Derle, değişiklikleri özetle ve dur.
+```
+
+**Beklenen yml (application-local.yml):**
+
+```yaml
+visa:
+  mock:
+    enabled: true
+    scenario: SUCCESS   # SUCCESS, DECLINED, SERVER_ERROR, TIMEOUT
+```
+
+## Adım 3: Mock istemci
+
+```text
+Şimdi mock istemciyi ekle:
+
+- Visa istemcisi için interface yoksa çıkar. Gerçek sınıfın davranışını değiştirme.
+- MockVisaClient yalnızca visa.mock.enabled=true iken, gerçek istemci diğer
+  durumlarda devreye girsin (@ConditionalOnProperty).
+- Yanıtlar src/main/resources/visa-mock/ altındaki JSON dosyalarından okunsun.
+  Eksik alan varsa uydurma, bana sor.
+- Senaryolar:
+  SUCCESS: başarılı yanıt
+  DECLINED: Visa'nın red yanıtı
+  SERVER_ERROR ve TIMEOUT: gerçek istemcinin bu durumlarda fırlattığı AYNI exception
+- TIMEOUT gerçekten beklemesin, exception'ı hemen fırlatsın.
+- Açılışta ve her çağrıda "VISA MOCK AKTİF" uyarısı logla. Kart verisini loglama.
+- Mock açıkken MLE sertifikası ve anahtarı zorunlu olmasın.
+- İş servislerine "mock açıksa" gibi if kontrolleri ekleme.
+
+Başarılı yanıt örneği:
+<Visa dokümanındaki başarılı yanıt JSON'u>
+
+Red/hata yanıtı örneği:
+<Visa dokümanındaki hatalı yanıt JSON'u>
+
+Derle, mevcut testleri çalıştır, özetle ve dur.
+```
+
+**Kontrol:** Gerçek istemcinin mantığı değişmemiş olmalı.
+
+## Adım 4: Testler
+
+```text
+Visa'yı kullanan iş akışları için mock ile testler yaz:
+
+- Senaryolar: SUCCESS, DECLINED, SERVER_ERROR, TIMEOUT
+- Her birinde dönen sonucu, veritabanı durumunu ve hata mesajını doğrula.
+- Senaryoyu @SpringBootTest(properties = ...) ile ver, yml dosyalarını değiştirme.
+- visa.mock.enabled=false iken gerçek istemcinin yüklendiğini test et; Visa'ya istek atma.
+- prod profilinde mock açılırsa uygulamanın başlamadığını test et.
+- Mevcut testleri silme veya gevşetme.
+
+Testleri çalıştır, sonuçları göster. İş kodunda hata bulursan düzeltmeden önce bana bildir.
+```
+
+## Adım 5: Elle deneme (sen)
+
+IntelliJ'de **Run > Edit Configurations > Active profiles** alanına `local` yaz veya CMD'de çalıştır:
+
+```bat
+mvn spring-boot:run -Dspring-boot.run.profiles=local
+```
+
+1. Logda `VISA MOCK AKTİF` yazısını gör.
+2. `application-local.yml` içinde `scenario` değerini değiştir, uygulamayı yeniden başlat ve akışı dene.
+
+## Adım 6: Gerçek Visa hatasını araştır
+
+Mock ile ilerlerken bunu ayrı bir sohbette ver.
+
+```text
+Gerçek Visa Sandbox çağrısı şu hatayı veriyor:
+HTTP kodu: <kod>
+Mesaj: <hassas veri olmadan hata mesajı>
+
+Gerçek istemciyi şu listeyle karşılaştır, her madde için dosya ve satır göster:
+1. İstek, client değil MLE SERVER sertifikasıyla mı şifreleniyor?
+2. alg=RSA-OAEP-256, enc=A128GCM veya A256GCM mi?
+3. iat epoch milisaniye ve sayı mı? Bilgisayarın saati doğru mu?
+4. JWE'deki kid ile HTTP'deki keyId header'ı aynı mı?
+5. Gövde yalnızca {"encData": "..."} mı?
+6. Yanıt, client sertifikasıyla eşleşen private key ile mi çözülüyor?
+7. Şifresiz gelen hata yanıtı yanlışlıkla çözülmeye mi çalışılıyor?
+8. URL, kimlik bilgileri ve sertifikalar aynı ortama mı ait?
+
+Kod değiştirme. Bulguları ve en olası nedeni yaz, sonra dur.
+```
+
+5xx ve timeout genelde Visa tarafındadır. 400 ve 401 çoğunlukla MLE, sertifika veya kimlik bilgisi sorunudur ve kendiliğinden düzelmez.
+
+## Adım 7: Gerçek servise dön
+
+Önce `application-local.yml` içinde `visa.mock.enabled: false` yap, tek bir Sandbox çağrısını elle dene. Çalışıyorsa:
+
+```text
+Visa Sandbox düzeldi, mock'u kapattım. Gerçek yanıtı mock ile karşılaştıracağız.
+Hassas veriden arındırılmış gerçek yanıt:
+<JSON>
+
+- visa-mock altındaki JSON'larla alan adı, tip ve zorunluluk farklarını listele.
+- DTO'larda veya iş mantığında bu farklardan etkilenen yerleri göster.
+- Düzeltme öner, onayımı bekle.
+- visa.mock.enabled varsayılanının false olduğunu ve prod kontrolünün durduğunu doğrula.
+```
+
+## Bitti sayılması için
+
+- [ ] Tüm senaryolar mock ile geçti
+- [ ] Başarılı ve red senaryoları gerçek Sandbox'ta da denendi
+- [ ] Mock yanıtları gerçek yanıtlarla uyumlu
+- [ ] Mock prod profilinde açılamıyor
+
+Mock; MLE şifrelemesini, sertifikaları, kimlik doğrulamayı ve bağlantıyı test etmez. Bunlar yalnızca gerçek Sandbox çağrısıyla doğrulanır.
