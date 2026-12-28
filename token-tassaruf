@@ -1,0 +1,53 @@
+# Claude'a Dökümana Göre Kod Düzelttirirken Token Tasarrufu
+
+En büyük tasarruf, işi ikiye bölmekten gelir: dökümanı bir kez ucuz modele okutup özetletin, kodu ayrı bir sohbette sadece o özetle düzelttirin. Çünkü sohbete eklenen döküman, sonraki her mesajda yeniden bağlama girer.
+
+> Döküman 2-3 sayfaysa özet adımını atlayın; dökümanı ve kodu tek mesajda Sonnet'e vermek daha ucuza gelir.
+
+## 1. Dökümanı özete çevirin
+
+Model: Haiku veya Sonnet, ayrı sohbet.
+
+```text
+Bu dökümandan sadece [X servisi/özelliği] için kod değişikliği gerektiren
+kuralları çıkar. Madde madde yaz: alan adı, tip, zorunluluk, limit,
+hata kodu, iş kuralı. Değerleri aynen koru, belirsiz yerleri ayrıca
+işaretle. Açıklama ve giriş yazma. En fazla 1 sayfa.
+```
+
+Özeti dökümanla hızlıca karşılaştırın. Burada atlanan bir kural koda da yansımaz.
+
+## 2. Kodu düzelttirin
+
+Model: önce Sonnet, yeni sohbet.
+
+```text
+Kurallar: [özet]
+Kod: [sadece ilgili sınıf/metotlar]
+
+Kodu bu kurallara uygun hale getir. Sadece değişen metotları ver,
+tüm dosyayı tekrar yazma. Refactor yapma, açıklama en fazla 3 cümle.
+Eksik bilgi varsa tahmin etme, sor.
+```
+
+Opus'u yalnızca Sonnet takılırsa ya da iş karmaşık bir mantık veya mimari gerektiriyorsa kullanın.
+
+## Diğer tasarruflar
+
+- **Dökümanı kırpın:** 80 sayfanın 6'sı ilgiliyse sadece onları verin. PDF yerine düz metin genelde daha az token tutar, çünkü PDF sayfaları görsel olarak da işlenebilir.
+- **İstekleri birleştirin:** "Şunu da düzelt" diye beş mesaj yerine tek mesajda liste verin.
+- **Yanlış cevapta mesajınızı düzenleyin:** Üstüne yeni mesaj yazarsanız hatalı cevap da bağlamda kalır.
+- **Konu değişince yeni sohbet açın.**
+- **Gereksiz özellikleri kapatın:** Web araması ve kullanmadığınız bağlantılar ile genişletilmiş düşünme ek token harcar.
+
+## Claude Code kullanıyorsanız
+
+- Özeti projeye `kurallar.md` olarak kaydedin ve dosya yolu verin:
+
+  ```text
+  kurallar.md'ye göre OdemeService.java içindeki validate metodunu düzelt,
+  başka dosya tarama.
+  ```
+
+- `/model` ile Sonnet'e geçin, işler arasında `/clear` kullanın.
+- `CLAUDE.md` dosyasını kısa tutun, çünkü her oturumda yüklenir.
