@@ -1,0 +1,32 @@
+Bu projede yaptığım değişiklikleri adım adım özetle.
+
+Kapsam:
+- Commit edilmemiş değişiklikler: git status, git diff ve git diff --staged
+- Bu branch'teki commit'ler: git log main..HEAD ve git diff main...HEAD
+- Henüz git'e eklenmemiş yeni dosyaları da oku.
+
+Kurallar:
+- Yalnızca diff'te gördüğün değişiklikleri yaz, tahmin yürütme.
+- Değişikliğin nedeni koddan veya commit mesajından anlaşılmıyorsa "neden belirtilmemiş" yaz.
+- Dosya dosya değil, mantıksal adımlara göre grupla ve adımları akışı anlatacak şekilde sırala.
+- Import ve format gibi önemsiz değişiklikleri tek satırda topla.
+- Hiçbir dosyayı değiştirme, commit atma.
+
+Çıktı formatı (Türkçe):
+
+## Genel özet
+Yapılan işi 2-3 cümleyle anlat.
+
+## Adım adım değişiklikler
+Her adım için:
+1. **Adım başlığı**
+   - Ne değişti:
+   - Neden:
+   - İlgili dosya / sınıf / metot:
+   - Önceki davranış → yeni davranış:
+
+## Etkiler
+API, veritabanı, konfigürasyon veya bağımlılık değişikliklerini yaz. Yoksa "yok" de.
+
+## Kontrol edilmesi gerekenler
+Olası riskleri, eksik testleri ve unutulmuş TODO ya da debug kodlarını listele.
