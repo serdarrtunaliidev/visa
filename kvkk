@@ -1,0 +1,100 @@
+# KVKK İzin Filtresi: Copilot Promptları
+
+## Kullanım
+
+- Promptları sırayla kullanın, `[KÖŞELİ PARANTEZ]` alanlarını doldurun.
+- VS Code'da `#solution` yerine `#codebase` yazın.
+- **Ask** modu: 1, 2, 3, 4 ve 9. **Agent** (yoksa Edit) modu: 5, 6, 7 ve 8.
+- 5, 6, 7 ve 8'in her birinden sonra derleyin, farkları **Git Changes** ekranında inceleyin ve commit atın.
+- Yalnızca bankanın onayladığı Copilot hesabını kullanın. Gerçek müşteri verisi, şifre veya token yapıştırmayın.
+
+Başlamadan önce branch açın:
+
+```bash
+git checkout -b feature/kvkk-izin-filtresi
+```
+
+## Önce ekiple netleştirin
+
+- [ ] Hangi izin aranıyor: KVKK açık rızası mı, ticari ileti izni mi?
+- [ ] Servis hata verirse işlem dursun mu, boş liste mi dönsün?
+- [ ] Servis toplu sorgu destekliyor mu, tek istekte en fazla kaç kayıt?
+- [ ] Listede sayfalama veya toplam kayıt sayısı var mı?
+
+## 1. Projeyi tanıma (Ask)
+
+```text
+#solution Bu solution'daki projeleri ve görevlerini özetle. .NET sürümü ne, katmanlar neler, dependency injection nerede tanımlı? Dosya adlarıyla belirt. Emin olmadığın yeri "emin değilim" diye yaz. Kod yazma.
+```
+
+## 2. Müşteri akışını bulma (Ask)
+
+```text
+#solution [EKRAN / JOB / ENDPOINT ADI] için müşteri listesi nerede çekiliyor? Başlangıçtan sonuca kadar akışı dosya ve metot adıyla sırala. Bu metotları başka nereler çağırıyor? Sayfalama veya toplam kayıt sayısı hesabı var mı? Kod yazma.
+```
+
+Bulduğu metotları Visual Studio'da **Shift+F12** ile kendiniz doğrulayın.
+
+## 3. Mevcut servis örneğini bulma (Ask)
+
+```text
+#solution Projede dış servis çağıran mevcut bir örnek bul. Client, config, DI kaydı, timeout, hata yönetimi, loglama ve testi nasıl yapılmış? KVKK, izin, rıza veya consent ile ilgili mevcut kod var mı? Kod yazma.
+```
+
+## 4. Plan (Ask)
+
+```text
+#solution [SINIF.METOT] içinde dönen müşterilerden, [SERVİS ADI] servisine göre KVKK izni olmayanları elemek istiyorum.
+Servis girdisi: [ALANLAR]
+Servis çıktısı: [ALANLAR]
+Kurallar:
+- Filtre mantığı ayrı bir sınıfta olsun, mevcut koda yalnızca çağrısı eklensin.
+- İzni doğrulanamayan müşteri listeye girmesin.
+- Servis toplu sorgu destekliyorsa onu kullan.
+- TCKN, telefon gibi kişisel verileri loglama.
+- Projedeki mevcut yapıya uy, yeni paket ekleme.
+En az değişiklikle bir plan çıkar, değişecek ve eklenecek dosyaları listele, belirsiz noktaları bana sor. Kod yazma.
+```
+
+## 5. Servis client'ı (Agent)
+
+```text
+Planın yalnızca 1. adımını uygula: KVKK servisi için client, DTO, config ve DI kaydı. Projedeki mevcut servis örneğiyle aynı yapıyı kullan. Başka dosyaya dokunma. Bitince değişen dosyaları listele.
+```
+
+## 6. Filtre sınıfı (Agent)
+
+```text
+Şimdi yalnızca filtre sınıfını, interface'ini ve DI kaydını ekle. Boş listede servise gitme. Servis hatasında [HATA FIRLAT / BOŞ LİSTE DÖN]. Yalnızca toplam ve elenen kayıt sayısını logla. Mevcut akışa henüz bağlama.
+```
+
+## 7. Akışa bağlama (Agent)
+
+```text
+Filtreyi [SINIF.METOT] içine bağla. Yalnızca gerekli satırları ekle; mevcut kodu yeniden düzenleme, isim veya format değiştirme. Bu değişiklikten etkilenen diğer çağrıları listele.
+```
+
+## 8. Testler (Agent)
+
+```text
+Filtre sınıfı için projedeki mevcut test kütüphanesiyle unit test yaz: hepsi izinli, hiçbiri izinli değil, karışık, boş liste, serviste kaydı olmayan müşteri, servis hatası. Gerçek müşteri verisi kullanma.
+```
+
+## 9. Son kontrol (Ask)
+
+`#changes` çalışmazsa değişen dosyaları sohbete elle ekleyin.
+
+```text
+#changes Bu değişiklikleri kod inceleyen biri gibi değerlendir. İzinsiz müşterinin listeye sızabileceği durumları, performans sorunlarını, loglanan kişisel verileri, eksik testleri ve gereksiz değişiklikleri dosya ve satırla listele. Kodu değiştirme.
+```
+
+## Değişiklikleri görme
+
+Ana branch'in adı farklıysa `main` yerine onu yazın.
+
+```bash
+git status                  # commit edilmemiş dosyalar
+git diff                    # commit edilmemiş satırlar
+git diff main...HEAD        # branch'te commit edilmiş tüm farklar
+git log main..HEAD --oneline
+```
